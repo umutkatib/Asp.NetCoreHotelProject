@@ -1,0 +1,82 @@
+﻿@model UpdateRoomDto
+
+@{
+    ViewData["Title"] = "Oda Güncelle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-title d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">Oda Güncelle</h4>
+                        <a asp-controller="AdminRoom" asp-action="Index" class="btn btn-light btn-sm rounded">
+                            <i class="fa fa-arrow-left mr-1"></i> Listeye Dön
+                        </a>
+                    </div>
+
+                    <form method="post" asp-controller="AdminRoom" asp-action="RoomUpdate">
+                        <input type="hidden" asp-for="RoomID" />
+
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomNumber">Oda Numarası</label>
+                                <input asp-for="RoomNumber" class="form-control" placeholder="Oda Numarası" />
+                                <span asp-validation-for="RoomNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomTitle">Oda Başlığı</label>
+                                <input asp-for="RoomTitle" class="form-control" placeholder="Oda Başlığı" />
+                                <span asp-validation-for="RoomTitle" class="text-danger small"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomPrice">Gecelik Ücret (₺)</label>
+                                <input asp-for="RoomPrice" type="number" class="form-control" placeholder="Ücret" />
+                                <span asp-validation-for="RoomPrice" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomBedCount">Yatak Sayısı</label>
+                                <input asp-for="RoomBedCount" type="number" class="form-control" />
+                                <span asp-validation-for="RoomBedCount" class="text-danger small"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomBathCount">Banyo Sayısı</label>
+                                <input asp-for="RoomBathCount" type="number" class="form-control" />
+                                <span asp-validation-for="RoomBathCount" class="text-danger small"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="RoomWifi">Wi-Fi Durumu</label>
+                                <input asp-for="RoomWifi" class="form-control" placeholder="Wi-Fi Durumu" />
+                                <span asp-validation-for="RoomWifi" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="RoomCoverImage">Kapak Görseli</label>
+                            <input asp-for="RoomCoverImage" class="form-control" placeholder="Kapak Görseli" />
+                            <span asp-validation-for="RoomCoverImage" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="RoomDescription">Açıklama</label>
+                            <textarea asp-for="RoomDescription" class="form-control" rows="5" placeholder="Açıklama"></textarea>
+                            <span asp-validation-for="RoomDescription" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-0">
+                            <button type="submit" class="btn btn-success btn-sm rounded px-3 text-white">
+                                <i class="fa fa-refresh mr-1"></i> Güncelle
+                            </button>
+                            <a asp-controller="AdminRoom" asp-action="Index" class="btn btn-light btn-sm rounded px-3 ml-1">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
