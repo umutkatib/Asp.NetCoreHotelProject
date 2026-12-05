@@ -2,6 +2,7 @@
 using HotelProject.DtoLayer.AboutDtos;
 using HotelProject.DtoLayer.BookingDtos;
 using HotelProject.DtoLayer.ContactDtos;
+using HotelProject.DtoLayer.GuestDtos;
 using HotelProject.DtoLayer.MessageDtos;
 using HotelProject.DtoLayer.RoomDtos;
 using HotelProject.DtoLayer.ServiceDtos;
@@ -92,6 +93,13 @@ namespace HotelProject.WebApi.Mapping
 			CreateMap<Message, CreateMessageDto>().ReverseMap();
 			CreateMap<Message, UpdateMessageDto>().ReverseMap();
 			CreateMap<Message, GetMessageDto>().ReverseMap();
+
+			//
+
+			CreateMap<Guest, ResultGuestDto>().ReverseMap();
+			CreateMap<Guest, CreateGuestDto>().ReverseMap();
+			CreateMap<Guest, UpdateGuestDto>().ReverseMap();
+			CreateMap<Guest, GetGuestDto>().ReverseMap();
 		}
 	}
 }

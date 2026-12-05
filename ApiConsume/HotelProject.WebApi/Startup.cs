@@ -39,6 +39,7 @@ namespace HotelProject.WebApi
             services.AddScoped<ISocialMediaDal, EfSocialMediaDal>();
             services.AddScoped<IBookingDal, EfBookingDal>();
             services.AddScoped<IMessageDal, EfMessageDal>();
+            services.AddScoped<IGuestDal, EfGuestDal>();
 
 			services.AddScoped<IServiceService, ServiceManager>();
 			services.AddScoped<ISubscribeService, SubscribeManager>();
@@ -51,6 +52,7 @@ namespace HotelProject.WebApi
 			services.AddScoped<ISocialMediaService, SocialMediaManager>();
 			services.AddScoped<IBookingService, BookingManager>();
 			services.AddScoped<IMessageService, MessageManager>();
+			services.AddScoped<IGuestService, GuestManager>();
 
             services.AddCors(opt =>
             {
