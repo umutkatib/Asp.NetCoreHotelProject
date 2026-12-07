@@ -35,11 +35,14 @@ namespace HotelProject.WebUI.Controllers
 		[HttpGet]
 		public async Task<IActionResult> AboutCreate()
 		{
-			var client = _httpClientFactory.CreateClient();
-			var values = await client.GetFromJsonAsync<List<ResultAboutDto>>("http://localhost:49068/api/Abouts");
-			if (values != null && values.Any())
+			if(ModelState.IsValid)
 			{
-				return RedirectToAction("Index");
+				var client = _httpClientFactory.CreateClient();
+				var values = await client.GetFromJsonAsync<List<ResultAboutDto>>("http://localhost:49068/api/Abouts");
+				if (values != null && values.Any())
+				{
+					return RedirectToAction("Index");
+				}
 			}
 			return View();
 		}
@@ -88,13 +91,16 @@ namespace HotelProject.WebUI.Controllers
 		[HttpPost]
 		public async Task<IActionResult> AboutUpdate(UpdateAboutDto updateAboutDto)
 		{
-			var client = _httpClientFactory.CreateClient();
-			var jsonData = JsonConvert.SerializeObject(updateAboutDto);
-			StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-			var responseMessage = await client.PutAsync("http://localhost:49068/api/Abouts", stringContent);
-			if (responseMessage.IsSuccessStatusCode)
+			if(ModelState.IsValid)
 			{
-				return RedirectToAction("Index");
+				var client = _httpClientFactory.CreateClient();
+				var jsonData = JsonConvert.SerializeObject(updateAboutDto);
+				StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
+				var responseMessage = await client.PutAsync("http://localhost:49068/api/Abouts", stringContent);
+				if (responseMessage.IsSuccessStatusCode)
+				{
+					return RedirectToAction("Index");
+				}
 			}
 			return View();
 		}

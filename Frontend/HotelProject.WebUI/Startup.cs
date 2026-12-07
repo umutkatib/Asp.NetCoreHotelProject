@@ -1,3 +1,4 @@
+using FluentValidation.AspNetCore;
 using HotelProject.DataAccessLayer.Concrete;
 using HotelProject.EntityLayer.Concrete;
 using Microsoft.AspNetCore.Builder;
@@ -5,6 +6,11 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using FluentValidation;
+using HotelProject.WebUI.Dtos.GuestDtos;
+using HotelProject.WebUI.ValidationRules.GuestValidationRules;
+using HotelProject.WebUI.Dtos.AboutDtos;
+using HotelProject.WebUI.ValidationRules.AboutValidationRules;
 
 namespace HotelProject.WebUI
 {
@@ -24,7 +30,11 @@ namespace HotelProject.WebUI
 			services.AddIdentity<AppUser, AppRole>().AddEntityFrameworkStores<HotelProjectContext>();
 			services.AddHttpClient();
 
-			services.AddControllersWithViews();
+			services.AddControllersWithViews()
+				.AddFluentValidation(fv =>
+				{
+					fv.RegisterValidatorsFromAssemblyContaining<Startup>();
+				});
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
